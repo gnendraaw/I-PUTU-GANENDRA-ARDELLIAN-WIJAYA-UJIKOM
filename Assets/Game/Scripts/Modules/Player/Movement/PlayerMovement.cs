@@ -20,8 +20,11 @@ namespace GDPP3.UJIKOM.Movement
         private void Update()
         {
             float horizontal = _inputReader ? _inputReader.MoveAxis.x : 0f;
-            Vector3 velocity = Vector3.right * horizontal * _moveSpeed;
-            transform.position += velocity * Time.deltaTime;
+            
+            Vector3 velocity = Vector3.right * horizontal * _moveSpeed * Time.deltaTime;
+            Vector3 target =  transform.position + velocity;
+            target.x = Mathf.Clamp(target.x, _maxLeftPosition, _maxRightPosition);
+            transform.position = target;
         }
     }
 }

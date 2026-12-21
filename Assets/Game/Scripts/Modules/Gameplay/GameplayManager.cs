@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,8 @@ namespace GDPP3.UJIKOM.Gameplay
 {
     public class GameplayManager : MonoBehaviour
     {
+        public static event Action OnGameOver = delegate { };
+        
         [Header("Cameras")]
         [SerializeField] private Camera _gameplayCamera;
         [SerializeField] private Camera _gameOverCamera;
@@ -69,6 +72,8 @@ namespace GDPP3.UJIKOM.Gameplay
             
             if (_gameplayUI) _gameplayUI.gameObject.SetActive(false);
             if (_overUI) _overUI.Bind(_scoreCounter ? _scoreCounter.RunningScore : 0);
+
+            OnGameOver?.Invoke();
         }
 
         private void OnDisable()

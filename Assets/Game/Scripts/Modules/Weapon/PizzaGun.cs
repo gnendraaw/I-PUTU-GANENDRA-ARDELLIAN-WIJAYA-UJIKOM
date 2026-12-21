@@ -18,6 +18,7 @@ namespace GDPP3.UJIKOM.Weapon
         [SerializeField] private GameplayManager _gameplayManager;
 
         private InputAction _fireAction;
+        private bool _canFire;
         
         private void Awake()
         {
@@ -28,10 +29,23 @@ namespace GDPP3.UJIKOM.Weapon
 
             if (_fireAction != null)
                 _fireAction.performed += HandleFireActionPerformed;
+
+            _canFire = true;
+        }
+
+        private void OnEnable()
+        {
+            GameplayManager.OnGameOver += HandleGameOver;
+        }
+
+        private void HandleGameOver()
+        {
+            _canFire = false;
         }
 
         private void HandleFireActionPerformed(InputAction.CallbackContext ctx)
         {
+            if (!_canFire) return;
             if (!_gameplayManager) return;
             if (_gameplayManager.IsPaused) return;
             
@@ -48,6 +62,11 @@ namespace GDPP3.UJIKOM.Weapon
                 _sfx.Stop();
                 _sfx.Play();
             }
+        }
+
+        private void OnDisable()
+        {
+            GameplayManager.OnGameOver -= HandleGameOver;
         }
 
         private void OnDestroy()

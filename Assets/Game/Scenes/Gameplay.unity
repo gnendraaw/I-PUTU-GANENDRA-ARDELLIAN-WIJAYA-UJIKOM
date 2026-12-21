@@ -430,7 +430,7 @@ Transform:
   m_GameObject: {fileID: 314605413}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -451,8 +451,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _moveSpeed: 12
-  _maxRightPosition: 8.6
-  _maxLeftPosition: -8.6
+  _maxRightPosition: 5.6
+  _maxLeftPosition: -5.6
 --- !u!114 &314605416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -724,7 +724,7 @@ Transform:
   m_GameObject: {fileID: 503867338}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 12, z: -2}
+  m_LocalPosition: {x: 0, y: 6.6, z: -2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1810,6 +1810,7 @@ MonoBehaviour:
   _gameplayCamera: {fileID: 503867340}
   _gameOverCamera: {fileID: 963046932}
   _spawner: {fileID: 1459362643}
+  _scoreCounter: {fileID: 0}
   _gameplayUI: {fileID: 411861425}
   _overUI: {fileID: 1435591388}
   _pausedUI: {fileID: 1947401531}
@@ -2232,8 +2233,8 @@ MonoBehaviour:
   _autoActive: 1
   _minSpawnRate: 2
   _maxSpawnRate: 2
-  _minSpawnX: -8
-  _maxSpawnX: 8
+  _minSpawnX: -5
+  _maxSpawnX: 5
   _availableAnimals:
   - {fileID: 11400000, guid: c223bccd49ed0c44e971d4c7ce9e46b1, type: 2}
   - {fileID: 11400000, guid: 093bb8c417e300d4b97c7c318c563aef, type: 2}
@@ -2842,7 +2843,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 87231e17369a1314b98d41dba061f4ea, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

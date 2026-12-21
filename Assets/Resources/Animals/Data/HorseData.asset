@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fa0fad868a840dab8f748fa93891b6e, type: 3}
   m_Name: HorseData
   m_EditorClassIdentifier: 
-  _moveSpeed: 5
+  _moveSpeed: 3
   _prefab: {fileID: 5966157066226057325, guid: 573ca30d4d1d1bc409fe193a95812726, type: 3}
   _lifeTime: 20

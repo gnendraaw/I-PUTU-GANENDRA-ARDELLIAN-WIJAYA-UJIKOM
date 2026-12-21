@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fa0fad868a840dab8f748fa93891b6e, type: 3}
   m_Name: DogData
   m_EditorClassIdentifier: 
-  _moveSpeed: 5
+  _moveSpeed: 3
   _prefab: {fileID: 7213788621996176747, guid: ced9933d3567bd44c9226648476e6b39, type: 3}
   _lifeTime: 20

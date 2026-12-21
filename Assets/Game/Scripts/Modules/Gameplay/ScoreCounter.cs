@@ -12,6 +12,9 @@ namespace GDPP3.UJIKOM.Gameplay
         [SerializeField] private int _animalDeathScore = 1;
         [SerializeField] private int _passedAnimalScoreCut = 3;
         [SerializeField] private bool _canBeMinus = false;
+
+        [Header("Refs")]
+        [SerializeField] private AudioSource _animalDeadSFX;
         
         private int _runningScore = 0;
 
@@ -36,6 +39,7 @@ namespace GDPP3.UJIKOM.Gameplay
         private void HandleAnimalDead()
         {
             SetScore(_runningScore + _animalDeathScore);
+            if (_animalDeadSFX) _animalDeadSFX.Play();
         }
 
         private void SetScore(int value)

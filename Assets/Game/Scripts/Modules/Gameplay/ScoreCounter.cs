@@ -1,3 +1,4 @@
+using System;
 using GDPP3.UJIKOM.Animals;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ namespace GDPP3.UJIKOM.Gameplay
 {
     public class ScoreCounter : MonoBehaviour
     {
+        public static event Action<int, int> OnScoreChanged = delegate { };
+        
         [Header("Settings")]
         [SerializeField] private int _animalDeathScore = 1;
         [SerializeField] private int _passedAnimalScoreCut = 3;
@@ -20,6 +23,11 @@ namespace GDPP3.UJIKOM.Gameplay
             RunningAnimal.OnAnyAnimalPassed += HandleAnyAnimalPassed;
         }
 
+        private void Start()
+        {
+            OnScoreChanged?.Invoke(_runningScore, _runningScore);
+        }
+
         private void HandleAnyAnimalPassed()
         {
             SetScore(_runningScore - _passedAnimalScoreCut);
@@ -33,7 +41,7 @@ namespace GDPP3.UJIKOM.Gameplay
         private void SetScore(int value)
         {
             _runningScore = !_canBeMinus ? Mathf.Max(0, value) : value;
-            Debug.Log($"Running score: {_runningScore}");
+            OnScoreChanged?.Invoke(_runningScore, _runningScore);
         }
 
         private void OnDisable()

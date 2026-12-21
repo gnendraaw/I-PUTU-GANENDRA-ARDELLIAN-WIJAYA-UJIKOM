@@ -1,3 +1,4 @@
+using GDPP3.UJIKOM.Gameplay;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,8 @@ namespace GDPP3.UJIKOM.Weapon
 
         [Header("References")]
         [SerializeField] private Transform _firePoint;
+        [SerializeField] private AudioSource _sfx;
+        [SerializeField] private GameplayManager _gameplayManager;
 
         private InputAction _fireAction;
         
@@ -29,6 +32,9 @@ namespace GDPP3.UJIKOM.Weapon
 
         private void HandleFireActionPerformed(InputAction.CallbackContext ctx)
         {
+            if (!_gameplayManager) return;
+            if (_gameplayManager.IsPaused) return;
+            
             FirePizza();
         }
 
@@ -36,6 +42,12 @@ namespace GDPP3.UJIKOM.Weapon
         {
             GameObject pizzaInstance = Instantiate(_pizzaPrefab, _firePoint.position, transform.rotation);
             pizzaInstance.SetActive(true);
+            
+            if (_sfx)
+            {
+                _sfx.Stop();
+                _sfx.Play();
+            }
         }
 
         private void OnDestroy()

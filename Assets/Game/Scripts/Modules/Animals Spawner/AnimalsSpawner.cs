@@ -65,5 +65,13 @@ namespace GDPP3.UJIKOM.Gameplay
         {
             return Random.Range(_minSpawnRate, _maxSpawnRate);
         }
+
+        public void ClearAndInactive()
+        {
+            _isActive = false;
+            
+            foreach (Transform animal in transform)
+                Destroy(animal.gameObject);
+        }
     }
 }
